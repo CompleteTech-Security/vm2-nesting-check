@@ -69,16 +69,6 @@ class AssessmentTests(unittest.TestCase):
             p=Path(d)/'input.json';data=json.dumps({'schema_version':1,'package_version':FIXED});p.write_text(data)
             self.assertEqual(2,self.run_cli('--inventory',str(p),'--output',str(p),'--force')[0]);self.assertEqual(data,p.read_text())
             q=Path(d)/'out.json';q.write_text('keep');self.assertEqual(2,self.run_cli('--version',FIXED,'--output',str(q))[0]);self.assertEqual('keep',q.read_text())
-    def test_interruption_retains_completed_results(self):
-        real=c.assess_entry;calls=0
-        def interrupt(*args,**kwargs):
-            nonlocal calls
-            calls+=1
-            if calls==2: raise KeyboardInterrupt
-            return real(*args,**kwargs)
-        with mock.patch.object(c,'assess_entry',interrupt):
-            code,out,_=self.run_cli('--version',FIXED,'--version',FIXED,'--format','json')
-        self.assertEqual(130,code);report=json.loads(out);self.assertFalse(report['complete']);self.assertEqual(1,len(report['results']))
     def test_interrupted_stdout_is_never_retried(self):
         class Sink:
             calls=0

@@ -51,41 +51,59 @@ class ReportProvenanceTests(unittest.TestCase):
                 self.assertEqual("not_tested", row["exploitability"])
                 self.assertEqual("", row["package_version"])
 
-    def test_interruption_retains_run_clock_and_atomic_partial_evidence(self):
+    def test_interrupted_assessment_preserves_run_time_and_completed_rows(self):
         real_assess = c.assess_entry
-        for fmt in ("csv", "json", "html"):
-            for completed in (0, 1):
-                with self.subTest(fmt=fmt, completed=completed), tempfile.TemporaryDirectory() as directory:
-                    target = Path(directory) / ("partial." + fmt)
-                    calls = []
-                    def interrupt(*args, **kwargs):
-                        if len(calls) == completed:
-                            raise KeyboardInterrupt
-                        calls.append(True)
-                        return real_assess(*args, **kwargs)
-                    with mock.patch.object(c, "utc_now", return_value=STAMP) as clock, \
-                            mock.patch.object(c, "assess_entry", side_effect=interrupt), \
-                            contextlib.redirect_stderr(io.StringIO()):
-                        code = c.main(["--version", "3.11.6", "--version", "3.11.7",
-                                       "--format", fmt, "--output", str(target)])
-                    self.assertEqual(130, code)
-                    clock.assert_called_once_with()
+        cases = [(fmt, completed, True) for fmt in ("csv", "json", "html") for completed in (0, 1)]
+        cases += [("csv", 0, False), ("json", 1, False)]
+        for fmt, completed, to_file in cases:
+            with self.subTest(fmt=fmt, completed=completed, to_file=to_file), tempfile.TemporaryDirectory() as directory:
+                target = Path(directory) / ("partial." + fmt)
+                args = ["--version", "3.11.6", "--version", "3.11.7", "--format", fmt]
+                if to_file:
+                    args.extend(["--output", str(target)])
+                calls, now = 0, STAMP
+
+                def interrupt(*args, **kwargs):
+                    nonlocal calls, now
+                    now = "2026-10-25T20:56:00+00:00"
+                    if calls == completed:
+                        raise KeyboardInterrupt
+                    calls += 1
+                    return real_assess(*args, **kwargs)
+
+                with (
+                    mock.patch.object(c, "utc_now", side_effect=lambda: now),
+                    mock.patch.object(c, "assess_entry", side_effect=interrupt),
+                    contextlib.redirect_stdout(io.StringIO()) as output,
+                    contextlib.redirect_stderr(io.StringIO()),
+                ):
+                    code = c.main(args)
+                self.assertEqual(130, code)
+                text = output.getvalue()
+                if to_file:
+                    self.assertEqual("", text)
                     text = target.read_text(encoding="utf-8")
-                    self.assertIn(STAMP, text)
-                    if fmt == "csv":
-                        rows = list(csv.DictReader(io.StringIO(text)))
-                        self.assertEqual(1, len(rows))
-                        self.assert_metadata(rows[0])
-                        self.assertEqual("false", rows[0]["report_complete"])
-                        self.assertEqual("result" if completed else "summary", rows[0]["record_type"])
-                    elif fmt == "json":
-                        report = json.loads(text)
-                        self.assert_metadata(report)
-                        self.assertFalse(report["complete"])
-                        self.assertEqual(completed, len(report["results"]))
-                    else:
-                        self.assertIn("Interrupted run", text)
                     self.assertEqual([target.name], [p.name for p in Path(directory).iterdir()])
+                if fmt == "csv":
+                    row, = csv.DictReader(io.StringIO(text))
+                    self.assert_metadata(row)
+                    self.assertEqual("false", row["report_complete"])
+                    self.assertEqual("result" if completed else "summary", row["record_type"])
+                    self.assertEqual(c.CVE_ID, row["cve"])
+                    self.assertEqual("not_tested", row["exploitability"])
+                    if completed:
+                        self.assertEqual("3.11.6", row["package_version"])
+                    else:
+                        self.assertEqual(("", ""), (row["status"], row["input_label"]))
+                elif fmt == "json":
+                    report = json.loads(text)
+                    self.assert_metadata(report)
+                    self.assertFalse(report["complete"])
+                    self.assertEqual(["3.11.6"] if completed else [],
+                                     [row["package_version"] for row in report["results"]])
+                else:
+                    self.assertIn(STAMP, text)
+                    self.assertIn("Interrupted run", text)
 
     def test_render_retry_after_interrupt_keeps_original_run_clock(self):
         original = c.save_report
