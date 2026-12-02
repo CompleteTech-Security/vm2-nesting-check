@@ -1,3 +1,13 @@
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="vm2-nesting-check by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**CompleteTech Security** · [All checkers](https://github.com/CompleteTech-Security) · [Reference](docs/REFERENCE.md) · [Licensing](LICENSING.md) · [Security](SECURITY.md)
+<!-- showcase:nav:end -->
+
 <p align="center">
   <img src="docs/images/banner.png" alt="vm2-nesting-check by CompleteTech LLC" width="100%">
 </p>
@@ -258,3 +268,29 @@ Use synthetic evidence only, verify primary sources before changing ranges, and 
 - Code is available under [AGPL-3.0](LICENSE) or a separate commercial license from CompleteTech LLC; see [LICENSING.md](LICENSING.md).
 - CompleteTech LLC names, logos and the artwork in `docs/images/` are brand assets, not covered by the code license; see [BRAND_ASSETS.md](BRAND_ASSETS.md).
 - Contribution terms are in [CONTRIBUTING.md](CONTRIBUTING.md#licensing-of-contributions).
+
+## Licensing
+
+<!-- showcase:license -->
+<!-- showcase:license:sha256=63a145a371940e302378f05cdb589e95010127c3583671a7e691eb9db5a329a3 -->
+<!-- showcase:license:body:start -->
+Available under the GNU AGPL-3.0 or a commercial license; see `LICENSE` and `LICENSING.md`.
+<!-- showcase:license:body:end -->
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->

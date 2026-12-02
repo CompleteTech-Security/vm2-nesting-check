@@ -1,0 +1,88 @@
+{
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Offline vm2 evidence checker for CVE-2026-92935. Sandbox package and nesting evidence. Standalone Python; JSON/CSV/HTML reports; no exploit payloads.",
+   "icon_sha256": "aafff22744dac984e5959ec55bde00c09e9d10c57aa1e0694da4d10f0496ac39",
+   "language": "Python",
+   "license": "AGPL-3.0",
+   "override_sha256": null,
+   "owner": "CompleteTech-Security",
+   "repo": "vm2-nesting-check",
+   "topics": [
+    "cli",
+    "cve-2026-92935",
+    "evidence-based",
+    "html-report",
+    "offline",
+    "python",
+    "security",
+    "security-audit",
+    "security-tools",
+    "vm2"
+   ],
+   "type": "security-check",
+   "visibility": "public"
+  },
+  "missing": [
+   "generation:docs/images/card.svg",
+   "record:docs/images/banner.png",
+   "staged:docs/images/card.svg"
+  ],
+  "outputs": {
+   "README.md": {
+    "sha256": "23d2ae4d8c6ab3bf2bb45f7957e4fb1a4050e0c0a9ab743c3f604ff785227bf1"
+   },
+   "docs/images/banner.png": {
+    "sha256": "8f2e79a1cebf2f39450aab22f11496d9db22a57d55359062f1315ace564b2786"
+   },
+   "docs/images/card.svg": {
+    "sha256": "af21eb3a50139733bb5db83863de5f2c096283c1d9f9bd6f3af87ce0341a9f5b"
+   },
+   "docs/images/report-light.png": {
+    "sha256": "ffdb1a04d8a40275931fccd7630a3c470458cb1743f3004b4f0677723c6b1edd"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "outputs": {
+  "card.svg": {
+   "bytes": 20604,
+   "fingerprint": "1b6eaac71f02fac79895ed185e880394a0d8e2ccdedb15f2a52fd6ecadf24e7f",
+   "repository_id": 1431649126,
+   "sha256": "af21eb3a50139733bb5db83863de5f2c096283c1d9f9bd6f3af87ce0341a9f5b",
+   "staged_description": {
+    "live_description_sha256": "51a99addf29218789e7e277de4cb1cc56299bd7963ba026bd0279f4b36b95ca0",
+    "sha256": "3acdbf32057f4803714fabec40609cd97103d56bb8a613df47ecfe8a2fb247b7",
+    "text": "Check reported vm2 evidence for CVE-2026-92935 with the CompleteTech LLC checker."
+   }
+  }
+ },
+ "provenance": {
+  "fingerprint": "1235b7344ae54004292114f4e0206b29d0d8258c45b5e61989c3c70fa59efba1",
+  "first_run_at": "2026-12-02T08:39:24Z",
+  "last_changed_at": "2026-12-02T08:39:24Z",
+  "last_run_at": "2026-12-02T08:39:24Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg",
+   "docs/images/report-light.png"
+  ],
+  "target": {
+   "id": "CompleteTech-Security/vm2-nesting-check",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
