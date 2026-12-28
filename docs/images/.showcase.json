@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Check vm2 versions for CVE-2026-92935 (nested require sandbox escape) offline, with CompleteTech LLC reports.",
+   "icon_sha256": "1fd3e1302fec708ac67c5e11c2d6fea2579a21848ad509cec959201eb4ac4899",
+   "language": "Python",
+   "license": "AGPL-3.0",
+   "override_sha256": "20f7d7f4ea2dfe4004d9a71c3fe535188801b7cb790a312b2777cee79e8f4d7f",
+   "owner": "CompleteTech-Security",
+   "repo": "vm2-nesting-check",
+   "topics": [
+    "cli",
+    "cve-2026-92935",
+    "evidence-based",
+    "html-report",
+    "offline",
+    "python",
+    "security",
+    "security-audit",
+    "security-tools",
+    "vm2"
+   ],
+   "type": "security-check",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "5839cdb7c4d4c1835b855468332c1b16addcbe0fc829c1c8f10c9726b8e7a331"
+   },
+   "docs/images/banner.png": {
+    "sha256": "29d3f96faeb2974ca3e5d0398b2b503ea507e44faa66250d246e873de81a7f1c"
+   },
+   "docs/images/card.svg": {
+    "sha256": "d3c7e3cb8203a9a05a91c680758eba8aa7d599cca3af31e66075ad08104a9408"
+   },
+   "docs/images/report-light.png": {
+    "sha256": "ffdb1a04d8a40275931fccd7630a3c470458cb1743f3004b4f0677723c6b1edd"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "9e775db17068952934ab33fb5f5fea3fc695c717d78e410722c0ded16ba65aa5",
+ "inputs": {
+  "description": "Check vm2 versions for CVE-2026-92935 (nested require sandbox escape) offline, with CompleteTech LLC reports.",
+  "icon_sha256": "1fd3e1302fec708ac67c5e11c2d6fea2579a21848ad509cec959201eb4ac4899",
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "override_sha256": "20f7d7f4ea2dfe4004d9a71c3fe535188801b7cb790a312b2777cee79e8f4d7f",
+  "owner": "CompleteTech-Security",
+  "repo": "vm2-nesting-check",
+  "topics": [
+   "cli",
+   "cve-2026-92935",
+   "evidence-based",
+   "html-report",
+   "offline",
+   "python",
+   "security",
+   "security-audit",
+   "security-tools",
+   "vm2"
+  ],
+  "type": "security-check",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 139243,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      148.1,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Fixed in 3.11.7"
+    },
+    {
+     "box": [
+      680.1,
+      243.0,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      788.2,
+      243.0,
+      254.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "AGPL-3.0 or commercial"
+    }
+   ],
+   "fingerprint": "9e775db17068952934ab33fb5f5fea3fc695c717d78e410722c0ded16ba65aa5",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1431649126,
+   "scale": 2,
+   "sha256": "29d3f96faeb2974ca3e5d0398b2b503ea507e44faa66250d246e873de81a7f1c"
+  },
+  "card.svg": {
+   "bytes": 25357,
+   "fingerprint": "9e775db17068952934ab33fb5f5fea3fc695c717d78e410722c0ded16ba65aa5",
+   "repository_id": 1431649126,
+   "sha256": "d3c7e3cb8203a9a05a91c680758eba8aa7d599cca3af31e66075ad08104a9408"
+  }
+ },
+ "provenance": {
+  "fingerprint": "9e775db17068952934ab33fb5f5fea3fc695c717d78e410722c0ded16ba65aa5",
+  "first_run_at": "2026-12-28T23:03:25Z",
+  "last_changed_at": "2026-12-28T23:03:25Z",
+  "last_run_at": "2026-12-28T23:03:25Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg",
+   "docs/images/report-light.png"
+  ],
+  "target": {
+   "id": "CompleteTech-Security/vm2-nesting-check",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}

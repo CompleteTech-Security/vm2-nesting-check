@@ -1,0 +1,5 @@
+for: CompleteTech-Security/vm2-nesting-check
+subtitle: Sandbox escape through nested require settings
+chips:
+  key:
+  - Fixed in 3.11.7
